@@ -1,0 +1,254 @@
+/* Custom styles for the Cart page */
+
+html, body {
+    height: 100%; /* Ensures html and body take full viewport height */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    display: flex; /* Use flexbox for the main layout */
+    flex-direction: column; /* Stack children vertically: header, main, footer */
+}
+
+/* Ensure the main content takes up available space */
+main {
+    flex-grow: 1; /* Allows main to expand and push footer down when content is short */
+    /* Removed fixed padding-bottom here to allow JS to dynamically control footer margin */
+    /* padding-bottom: 50px; */ 
+}
+
+/* Cart item styling */
+.cart-item {
+    display: flex;
+    flex-direction: column; /* Stack for mobile */
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb; /* Light gray border */
+    position: relative;
+    gap: 1rem;
+}
+
+.cart-item:last-child {
+    border-bottom: none; /* No border for the last item */
+}
+
+.cart-item-image {
+    width: 100px; /* Fixed width for image */
+    height: 100px; /* Fixed height for image */
+    object-fit: contain; /* Ensure image fits without cropping */
+    border-radius: 0.5rem;
+    margin-right: 1rem;
+    flex-shrink: 0; /* Prevent image from shrinking */
+}
+
+.cart-item-details {
+    flex-grow: 1;
+    text-align: center; /* Center align details for mobile */
+}
+
+.cart-item-name {
+    font-weight: 600; /* Semi-bold */
+    font-size: 1.125rem; /* Large text */
+    color: #374151; /* Gray-700 */
+    margin-bottom: 0.25rem;
+}
+
+.cart-item-price {
+    font-weight: 500; /* Medium weight */
+    color: #4b5563; /* Gray-600 */
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.cart-item-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem; /* Space between price and controls */
+}
+
+.cart-item-quantity-btn {
+    background-color: #e5e7eb; /* Gray-200 */
+    color: #4b5563; /* Gray-600 */
+    border: none;
+    border-radius: 0.25rem;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cart-item-quantity-btn:hover {
+    background-color: #d1d5db; /* Gray-300 */
+}
+
+.cart-item-quantity-input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #d1d5db; /* Gray-300 */
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 1rem;
+    -moz-appearance: textfield; /* Hide arrows for Firefox */
+}
+
+/* Hide arrows for Chrome, Safari, Edge */
+.cart-item-quantity-input::-webkit-outer-spin-button,
+.cart-item-quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cart-item-remove-btn {
+    background: none;
+    border: none;
+    color: #ef4444; /* Red-500 */
+    font-size: 1.75rem; /* Larger icon */
+    cursor: pointer;
+    transition: color 0.2s ease;
+    align-self: flex-end; /* Align to the right in stacked layout */
+    margin-left: auto; /* Push to the right */
+}
+
+.cart-item-remove-btn:hover {
+    color: #dc2626; /* Darker red */
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Base z-index for all modal overlays */
+    z-index: 1000; 
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 800px; 
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    overflow: hidden; 
+}
+
+.modal-content.small-modal { 
+    max-width: 400px;
+    padding: 25px;
+}
+
+.modal-overlay.visible .modal-content {
+    transform: translateY(0);
+}
+
+/* Specific z-index for stacking order */
+/* confirmRemoveModal (least important, can be covered by others if needed) */
+#confirmRemoveModal {
+    z-index: 1010; 
+}
+
+/* userDetailsModal (next level, covers confirmRemoveModal if both open) */
+#userDetailsModal {
+    z-index: 1020; 
+}
+
+/* paymentOptionsModal (covers userDetailsModal) */
+#paymentOptionsModal {
+    z-index: 1030;
+}
+
+/* checkoutMessageModal (highest z-index, always on top for alerts/confirmations) */
+#checkoutMessageModal {
+    z-index: 1040;
+}
+
+
+/* Responsive adjustments for cart items */
+@media (min-width: 768px) {
+    .cart-item {
+        flex-direction: row; 
+        justify-content: space-between;
+        text-align: left; 
+    }
+
+    .cart-item-details {
+        text-align: left; 
+        margin-left: 0; 
+    }
+
+    .cart-item-quantity-controls {
+        margin-top: 0; 
+        margin-left: auto; 
+        align-self: center; 
+    }
+
+    .cart-item-remove-btn {
+        position: static; 
+        margin-left: 1rem; 
+        align-self: center; 
+    }
+}
+
+/* Responsive for cart summary to make it stick on larger screens */
+@media (min-width: 1024px) {
+    #cart-summary {
+        position: sticky;
+        top: 100px; 
+        align-self: flex-start; 
+        height: fit-content; 
+    }
+}
+
+/* Footer styling */
+footer {
+    margin-top: 0px; 
+}
+
+/* Active navigation link style */
+.active-underline {
+    color: #2563eb !important; 
+    text-decoration: underline;
+    text-underline-offset: 4px; 
+    text-decoration-thickness: 2px; 
+}
+
+/* Close button for modals */
+.close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.75rem; 
+    color: #6b7280; 
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease-in-out;
+}
+
+.close-button:hover {
+    color: #1f2937; 
+}

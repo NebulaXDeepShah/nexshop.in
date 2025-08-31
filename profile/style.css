@@ -1,0 +1,578 @@
+/* General Reset and Variables (retained for elements used directly in this CSS) */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --text-color-dark: #212529;
+    --text-color-light: #ffffff;
+    --bg-color: #f8f9fa;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --border-radius: 12px;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-heavy: rgba(0, 0, 0, 0.25);
+    --input-border: #ced4da;
+    --input-focus-border: var(--primary-color);
+    --input-focus-shadow: rgba(0, 123, 255, 0.25);
+    --disabled-color: #e9ecef;
+    --success-bg: #d4edda;
+    --success-color: #155724;
+    --success-border: #c3e6cb;
+    --error-bg: #f8d7da;
+    --error-color: #721c24;
+    --error-border: #f5c6cb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Adjusted to Inter for consistency */
+    background-color: var(--bg-color); 
+    color: var(--text-color-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Main Content Section - Tailwind classes in HTML will handle pt/pb */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top to prevent cards pushing up */
+    padding-top: 24px; /* Default padding adjusted for fixed header */
+    padding-bottom: 20px; /* Default padding for footer */
+}
+
+/* Grid Layout for Profile Cards */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 20px;
+}
+
+.profile-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: 0 5px 20px var(--shadow-heavy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+h2 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.profile-info {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.profile-info p {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.profile-info p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.profile-info strong {
+    color: var(--text-color-dark);
+    font-weight: 600; 
+    flex-basis: 35%;
+}
+
+/* Forms */
+.profile-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Form Inputs */
+.input-group {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.input-prefix {
+    background-color: #e9ecef;
+    border: 1px solid var(--input-border);
+    border-right: none;
+    padding: 12px 10px;
+    border-radius: 8px 0 0 8px;
+    font-size: 1rem;
+    color: var(--secondary-color);
+    line-height: 1.2;
+    height: 100%;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 18px 10px 10px 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 0 8px 8px 0;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    outline: none;
+    flex-grow: 1;
+    resize: vertical;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px var(--input-focus-shadow);
+}
+
+.input-group label {
+    position: absolute;
+    left: calc(10px + 45px); /* Adjusted for prefix width */
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-color);
+    pointer-events: none;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    padding: 0 5px;
+    z-index: 1;
+}
+
+/* Adjust label position if no prefix */
+.input-group:not(:has(.input-prefix)) input,
+.input-group:not(:has(.input-prefix)) textarea {
+    border-radius: 8px;
+    padding-left: 12px;
+}
+.input-group:not(:has(.input-prefix)) label {
+    left: 12px;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+    top: 0;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    transform: translateY(-50%);
+}
+
+/* Remove spin buttons for number input */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Messages */
+.message-box {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 10px;
+    display: none;
+    width: 100%;
+}
+
+.message-box.success {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+}
+
+.message-box.error {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+}
+
+/* Order History */
+.no-orders-message {
+    font-style: italic;
+    color: var(--secondary-color);
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+/* --- NEW/MODIFIED: Order History Section Styles --- */
+
+#ordersContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Space between individual order blocks */
+    width: 100%;
+}
+
+.order-card {
+    background-color: white; /* Changed to white for individual order cards */
+    padding: 0.75rem; /* Reduced padding */
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column; /* Changed to column for stacking product and button */
+    align-items: center; /* Center content horizontally */
+    text-align: center; /* Center text */
+    border: 1px solid #e0e0e0;
+}
+
+/* Order header (which contained Order ID) is no longer needed here */
+.order-header {
+    display: none; 
+}
+
+/* Container for products within an order - now for a single product display */
+.order-card-product-list {
+    display: flex; /* Flexbox for image left, name right */
+    align-items: center; /* Align items vertically in the middle */
+    gap: 0.75rem; /* Space between image and name */
+    width: 100%; /* Take full width */
+    margin-bottom: 0.75rem; /* Space before "View All" button if present */
+}
+
+/* Individual product card within an order history card - now represents the first product */
+.order-product-card {
+    background-color: transparent; /* No background, as parent .order-card has it */
+    border: none; /* No border, as parent .order-card has it */
+    padding: 0; /* No padding */
+    display: flex;
+    flex-direction: row; /* Image left, name right */
+    align-items: center;
+    text-align: left; /* Align text to left inside this card */
+    gap: 0.75rem; /* Space between image and name */
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    min-height: auto; /* Auto height based on content */
+    text-decoration: none;
+    color: inherit;
+    width: 100%; /* Take full width of its container */
+}
+
+.order-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.order-product-card img {
+    width: 50px; /* Smaller image width */
+    height: 50px; /* Smaller image height */
+    object-fit: cover; /* Changed to cover for better fit in small space */
+    border-radius: 0.25rem;
+    flex-shrink: 0; /* Prevent image from shrinking */
+}
+
+.order-product-card-details {
+    flex-grow: 1; /* Allow name to take remaining space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left; /* Product name aligns left */
+}
+
+.order-product-card-details h4 {
+    font-size: 0.95rem; /* Slightly larger font for clarity */
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+
+/* "View All Products" button style */
+.view-all-products-btn {
+    display: block; /* Hidden by default, shown by JS */
+    width: fit-content;
+    margin: 0.5rem auto 0 auto; /* Adjusted margin for closer placement */
+    background-color: var(--primary-color); /* Use primary color */
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.view-all-products-btn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Dealer Section Specific Styles */
+#dealerSectionCard {
+    grid-column: 1 / -1; /* Make it span full width */
+    text-align: center;
+}
+
+.dealer-message {
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.auth-button {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+}
+
+.primary-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.secondary-button {
+    background-color: var(--secondary-color);
+    color: var(--text-color-light);
+}
+
+.secondary-button:hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.disabled-button {
+    background-color: var(--disabled-color);
+    color: var(--secondary-color);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.hidden { /* Explicitly hide by default */
+    display: none;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    display: flex; /* Ensure it becomes visible */
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px var(--shadow-heavy);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    max-height: 90vh; /* Allow scrolling for content */
+    overflow-y: auto;
+}
+
+.modal-content.large-modal { /* New class for the product detail modal */
+    max-width: 90%; /* Wider for product details */
+    max-height: 95vh; /* Slightly more height for larger modals */
+    padding: 20px; /* Adjust padding for inner grid layout */
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h2, .modal-content h3 { /* Combined for consistency */
+    text-align: center;
+    margin-bottom: 15px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.modal-content .description {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.modal-content .profile-form {
+    gap: 20px;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    z-index: 10;
+}
+
+.close-button:hover {
+    color: var(--primary-color);
+}
+
+/* Specific z-index for modal stacking order */
+#dealerApplicationModal {
+    z-index: 1000;
+}
+#messageModal {
+    z-index: 1010;
+}
+#orderProductDetailModal {
+    z-index: 1020;
+}
+#allPurchasedProductsModal {
+    z-index: 1030;
+}
+
+
+/* Order Product Detail Modal Specific Image & Thumbnail Styles */
+#orderDetailMainImage {
+    width: 100%;
+    height: auto;
+    max-height: 350px; /* Limit height of main image in modal */
+    object-fit: contain;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+#orderDetailThumbnailsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+#orderDetailThumbnailsContainer img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+#orderDetailThumbnailsContainer img.active {
+    border-color: var(--primary-color); /* Highlight active thumbnail */
+    transform: scale(1.05);
+}
+
+#orderDetailThumbnailsContainer img:hover {
+    border-color: #a8dadc; /* Lighter blue on hover */
+    transform: scale(1.05);
+}
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+    #dealerSectionCard {
+        grid-column: auto;
+    }
+    .modal-content.large-modal {
+        max-width: 95%; /* Wider on smaller screens too */
+        padding: 15px;
+    }
+    .modal-content.large-modal .grid {
+        grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    }
+}
+@media (max-width: 768px) {
+    .main-content {
+        padding-top: 100px; /* More space for header on smaller screens */
+        padding-bottom: 40px;
+    }
+    .profile-card {
+        padding: 20px;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+    .auth-button {
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+}
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 15px;
+    }
+    #orderDetailThumbnailsContainer img {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Active navigation link style (from global, repeated here for clarity) */
+.active-underline {
+    color: #2563eb !important;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+}

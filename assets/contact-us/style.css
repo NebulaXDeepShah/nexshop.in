@@ -1,0 +1,170 @@
+/* Full Styles for the Contact Us page */
+
+/* Base styles for body, usually from a global stylesheet, included here for completeness */
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Padding for main content to account for the fixed header */
+main {
+    padding-top: 80px; /* Adjust if your header height is different */
+}
+
+/* Spinner and scrollbar styles - included for consistency, though may not be directly used on this page's content */
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: #3b82f6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.categories-grid { /* This is from your home page, included for full context if you copy paste */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.categories-grid::-webkit-scrollbar { /* This is from your home page, included for full context if you copy paste */
+    display: none;
+}
+
+/* Styles for the Contact Hero section */
+.contact-hero {
+    background: #f0f4ff;
+    padding: 40px 20px;
+    color: #444;
+}
+
+.contact-hero .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.contact-hero h1 {
+    font-size: 2.8rem;
+    color: #0078ff;
+    margin: 0;
+}
+
+.contact-hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0;
+}
+
+/* Styles for the Contact Social Media section */
+.contact-social-section {
+    background-color: #ffffff;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center; /* Center horizontally */
+}
+
+.contact-social-section .container {
+    display: flex;
+    flex-direction: column; /* Stack content vertically */
+    align-items: center; /* Center items horizontally within the container */
+    gap: 40px;
+    max-width: 1140px;
+    width: 100%; /* Ensure it takes full width to center */
+    padding: 0 20px; /* Add some side padding */
+    box-sizing: border-box; /* Ensure padding doesn't affect width */
+}
+
+.social-contact-info {
+    max-width: 600px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    background-color: #e6edf4;
+    text-align: center;
+}
+
+.social-contact-info h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.social-contact-info p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.social-links a:hover {
+    background-color: #0078ff;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.social-links i {
+    font-size: 30px;
+    color: #333;
+    transition: color 0.3s;
+}
+
+.social-links a:hover i {
+    color: #ffffff;
+}
+
+/* Style for active navigation link (underline) */
+/* This ensures consistency with your header across pages */
+.active-underline {
+    color: #2563eb !important; /* Tailwind blue-600 */
+    text-decoration: underline;
+    text-underline-offset: 4px; /* Adjust spacing as needed */
+    text-decoration-thickness: 2px; /* Adjust thickness as needed */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .contact-hero .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .contact-hero h1 {
+        text-align: center;
+    }
+
+    .contact-hero p {
+        text-align: center;
+    }
+
+    .contact-social-section .container {
+        gap: 30px;
+    }
+}

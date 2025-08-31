@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | NexShop.in</title>
+    <link rel="icon" type="image/png" href="../../items/img/favicon.png">
+    <!-- Link to the root style.css for global header/footer and .active-underline styles -->
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Link to this page's specific stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="../../" class="flex items-center space-x-2">
+                <img src="../../items/img/logo.png" alt="NexShop.in Logo" class="h-10 rounded-full">
+                <span class="text-2xl font-bold text-blue-600">NexShop.in</span>
+            </a>
+            
+            <div class="flex items-center space-x-6">
+                <a href="../../" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Home</a>
+                <a href="../../assets/product/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Products</a>
+                <a href="../../assets/contact-us/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Contact Us</a>
+                <a href="../../assets/about-us/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">About Us</a>
+                
+                <!-- 'Sign In' link now has the active-underline class -->
+                <a href="../../sign-in/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 active-underline">Sign In</a>
+                
+                <a href="../../assets/cart/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 relative">
+                    <i class="bx bx-cart text-2xl"></i>
+                    <span id="cartItemCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-content pt-24 pb-20"> <!-- Adjusted padding for fixed header and footer -->
+        <div class="auth-container">
+            <h2>Forgot Password</h2>
+            <p class="description">Enter your email address to receive a password reset link.</p>
+            <form id="forgotPasswordForm" class="auth-form">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email">E-mail</label>
+                </div>
+                <button type="submit" class="auth-button primary-button">Send Reset Link</button>
+            </form>
+            <div id="message" class="message-box"></div>
+            <div class="footer-links">
+                <a href="../index.html" class="link">Back to Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white py-8 px-6 mt-10 rounded-t-lg shadow-inner">
+        <div class="container mx-auto text-center text-gray-400">
+            <p>Powered By</p>
+            <p>&copy; 2025 Nebulonix Group</p>
+        </div>
+    </footer>
+
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.19.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.19.1/firebase-auth.js"></script>
+    <script type="module" src="../../script.js"></script> <!-- Linking to root script.js for general auth state management -->
+    <script type="module" src="script.js"></script> <!-- Page-specific script -->
+</body>
+</html>

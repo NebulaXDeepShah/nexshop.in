@@ -1,0 +1,516 @@
+/* Custom styles for the Products page */
+
+html, body {
+    height: 100%; /* Ensures html and body take full viewport height */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    display: flex; /* Use flexbox for the main layout */
+    flex-direction: column; /* Stack children vertically: header, main, footer */
+}
+
+/* Ensure the main content takes up available space and remove extra padding */
+main {
+    flex-grow: 1; /* Allows main to expand and push footer down when content is short */
+    /* Removed fixed padding-bottom here to allow JS to dynamically control footer margin */
+    /* padding-bottom: 150px !important; */
+}
+
+/* Styling for product cards - Made them consistent in size and reduced padding */
+.product-card {
+    background-color: white;
+    padding: 0.75rem; /* Reduced padding for tighter look */
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: scale(1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    position: relative; /* Needed for absolute positioning of admin buttons */
+    width: 260px; /* Fixed width for consistent size */
+    height: 360px; /* Fixed height for consistent size */
+    display: flex; /* Use flexbox for internal layout */
+    flex-direction: column; /* Stack content vertically */
+    justify-content: space-between; /* Space out content nicely */
+    margin-left: auto; /* Center individual cards within grid columns */
+    margin-right: auto; /* Center individual cards within grid columns */
+    cursor: pointer; /* Indicate clickable for the whole card */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Specific style for main product image within card */
+.product-card .main-product-image-wrapper {
+    width: 100%;
+    height: 160px; /* Adjusted height for images */
+    overflow: hidden; /* Hide overflow when image scales */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.5rem; /* Reduced margin below image */
+}
+
+.product-card .main-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ensures the whole image is visible and scaled properly */
+    transition: none;
+    cursor: default;
+}
+
+/* Basic spinner styling */
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: #3b82f6; /* Tailwind blue-500 */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto; /* Center the spinner */
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Adjusting footer margin to remove gap */
+footer {
+    margin-top: 0px; /* Ensure no initial fixed margin, JS will handle it */
+}
+
+/* Active navigation link style */
+.active-underline {
+    color: #2563eb !important; /* Tailwind blue-600 */
+    text-decoration: underline;
+    text-underline-offset: 4px; /* Adjust spacing as needed */
+    text-decoration-thickness: 2px; /* Adjust thickness as needed */
+}
+
+/* Floating Action Button (FAB) */
+.add-product-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #2563eb; /* Blue-600 */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    z-index: 100;
+}
+
+.add-product-fab:hover {
+    background-color: #1e40af; /* Darker blue */
+    transform: scale(1.05);
+}
+
+/* Modal Styles (shared for Add and Edit) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 800px; /* Increased max-width for better form layout */
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    overflow: hidden; /* Hide scrollbars on modal content itself */
+}
+
+.modal-content.small-modal { /* For confirmation and filter modal */
+    max-width: 400px;
+    padding: 25px;
+}
+
+
+.modal-overlay.visible .modal-content {
+    transform: translateY(0);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #6b7280; /* Gray-500 */
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-button:hover {
+    color: #1d4ed8; /* Blue-700 */
+}
+
+/* Message box for form feedback */
+.message-box {
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 15px;
+    display: none;
+}
+
+.message-box.success {
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green */
+    border: 1px solid #c3e6cb;
+}
+
+.message-box.error {
+    background-color: #f8d7da; /* Light red */
+    color: #721c24; /* Dark red */
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive adjustments for modal form */
+@media (max-width: 768px) {
+    .modal-content {
+        max-width: 95%;
+        padding: 20px;
+    }
+    .modal-content form {
+        flex-direction: column; /* Stack image and details vertically */
+    }
+}
+
+/* Admin Action Buttons on Product Card */
+.admin-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px; /* Space between icons */
+    z-index: 10; /* Ensure icons are above other content if needed */
+}
+
+.admin-action-btn {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #e5e7eb; /* Gray-200 */
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.admin-action-btn:hover {
+    background-color: #f3f4f6; /* Gray-100 */
+    transform: scale(1.1);
+}
+
+.admin-action-btn.edit-btn i {
+    color: #2563eb; /* Blue-600 */
+}
+
+.admin-action-btn.delete-btn i {
+    color: #ef4444; /* Red-500 */
+}
+
+/* Product Detail Modal Specific Styles */
+.product-detail-modal-content {
+    max-width: 900px; /* Wider for product details */
+    padding: 25px;
+    max-height: 90vh; /* Limit height to prevent full-screen scrolling */
+    overflow-y: auto; /* Allow vertical scrolling if content exceeds height */
+}
+
+/* Hide scrollbars for the thumbnails container */
+.product-detail-modal-content .detail-thumbnails-container {
+    overflow-x: auto; /* Still allow horizontal overflow for multiple images */
+    /* Hide scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+    -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+}
+
+/* Hide scrollbar track for Webkit browsers */
+.product-detail-modal-content .detail-thumbnails-container::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Main image wrapper for the zoom effect in detail modal */
+#detailMainImageWrapper {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain; /* Default to fit */
+    cursor: crosshair; /* Indicate zoomable area */
+    transition: background-size 0.2s ease; /* Smooth transition for zoom */
+    position: relative; /* For arrows and relative positioning for background */
+}
+
+#detailMainImageWrapper.zoomed {
+    background-size: 200%; /* Zoom in effect */
+}
+
+/* Ensure buttons are above the zoom layer */
+#detailMainImageWrapper .image-nav-btn {
+    z-index: 30; /* Higher z-index than the zoomed image */
+}
+
+
+.product-detail-modal-content .detail-thumbnails-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: nowrap; /* Prevent wrapping so horizontal scroll can work */
+    margin-top: 15px;
+    padding-bottom: 0; /* Remove extra padding */
+}
+
+.product-detail-modal-content .detail-thumbnail-image {
+    width: 60px; /* Larger thumbnails in detail modal */
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    flex-shrink: 0; /* Prevent thumbnails from shrinking */
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.product-detail-modal-content .detail-thumbnail-image.active {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.5);
+}
+
+/* Image Navigation Buttons in Detail Modal */
+.image-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 5px;
+    cursor: pointer;
+    font-size: 2.5rem; /* Larger icons */
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    z-index: 20; /* Above image */
+}
+
+.image-nav-btn:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Specific positioning for left/right buttons */
+.image-nav-btn.left-0 {
+    left: 0;
+}
+.image-nav-btn.right-0 {
+    right: 0;
+}
+
+
+/* Responsive adjustments for product detail modal */
+@media (max-width: 768px) {
+    .modal-content {
+        max-width: 95%;
+        padding: 20px;
+    }
+    .modal-content form {
+        flex-direction: column; /* Stack image and details vertically */
+    }
+    .product-detail-modal-content {
+        flex-direction: column; /* Stack image and details vertically */
+        max-height: 90vh; /* Allow scrolling for content on small screens */
+        overflow-y: auto; /* Enable scrolling for modal content */
+        padding: 20px;
+    }
+    .product-detail-modal-content .flex-1 {
+        width: 100%; /* Full width for stacked sections */
+    }
+    /* Adjust main image wrapper height for small screens */
+    #detailMainImageWrapper {
+        height: 250px;
+    }
+
+    /* Adjust nav buttons for smaller screens */
+    .image-nav-btn {
+        font-size: 2rem;
+        padding: 8px 4px;
+    }
+}
+
+/* Filter button specific to products display area */
+.filter-btn-products {
+    position: absolute;
+    top: 0; /* Aligns with the current-category-title */
+    right: 0;
+    background-color: #2563eb; /* Blue-600 */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 5; /* Ensure it's above other elements if needed */
+}
+
+.filter-btn-products:hover {
+    background-color: #1e40af; /* Darker blue */
+    transform: translateY(-2px);
+}
+
+/* New: Close Products Button */
+.close-products-btn {
+    position: absolute;
+    top: 0;
+    /* Position it to the left of the filter button, with some spacing */
+    right: 120px; /* Adjust based on filter button width + desired gap */
+    background-color: #ef4444; /* Red-500 */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 5;
+}
+
+.close-products-btn:hover {
+    background-color: #dc2626; /* Darker red */
+    transform: translateY(-2px);
+}
+
+
+/* Adjust filter button position on smaller screens */
+@media (max-width: 640px) {
+    .filter-btn-products { /* Apply to the new button class */
+        position: static; /* Remove absolute positioning */
+        margin-left: auto; /* Center button if it's the only block element */
+        margin-right: auto;
+        margin-bottom: 20px; /* Add some space below it */
+        width: fit-content; /* Adjust width to content */
+        display: block; /* Make it a block element to center */
+    }
+    .close-products-btn { /* Also adjust the close button */
+        position: static;
+        margin: 10px auto 20px auto; /* Center and provide space */
+        width: fit-content;
+        display: block;
+    }
+    .main section h1 {
+        text-align: center; /* Ensure heading is centered */
+    }
+}
+
+/* Styles for scrollable thumbnail inputs in Add/Edit Product Modals */
+#thumbnailInputsContainer,
+#editThumbnailInputsContainer {
+    max-height: 150px; /* Adjust as needed */
+    overflow-y: auto;
+    padding-right: 10px; /* Space for the scrollbar */
+    scrollbar-width: thin; /* For Firefox */
+    scrollbar-color: #ccc #f1f1f1; /* For Firefox */
+}
+
+/* Webkit browsers (Chrome, Safari) scrollbar styling */
+#thumbnailInputsContainer::-webkit-scrollbar,
+#editThumbnailInputsContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+#thumbnailInputsContainer::-webkit-scrollbar-track,
+#editThumbnailInputsContainer::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#thumbnailInputsContainer::-webkit-scrollbar-thumb,
+#editThumbnailInputsContainer::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+#thumbnailInputsContainer::-webkit-scrollbar-thumb:hover,
+#editThumbnailInputsContainer::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+/* Category Box Styling */
+.category-box {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 120px; /* Ensure a consistent minimum height for boxes */
+}
+
+.category-box:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.category-box i {
+    font-size: 3.5rem; /* Larger icon size */
+    /* Color is now dynamically set via JavaScript in renderCategoryBoxes */
+    margin-bottom: 0.75rem;
+}
+
+.category-box span {
+    font-weight: 600; /* Semi-bold */
+    color: #374151; /* Gray-700 */
+    font-size: 1.1rem; /* Slightly larger text */
+}

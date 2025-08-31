@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShop.in - User Profile</title>
+    <link rel="icon" type="image/png" href="../items/img/favicon.png">
+    <!-- Link to the root style.css for global header/footer and .active-underline styles -->
+    <link rel="stylesheet" href="../style.css">
+    <!-- Link to this page's specific stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="../" class="flex items-center space-x-2">
+                <img src="../items/img/logo.png" alt="NexShop.in Logo" class="h-10 rounded-full">
+                <span class="text-2xl font-bold text-blue-600">NexShop.in</span>
+            </a>
+
+            <!-- REMOVED SEARCH BAR SECTION -->
+            
+            <div class="flex items-center space-x-6 ml-auto"> <!-- Added ml-auto to push links to the right -->
+                <a href="../" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Home</a>
+                <a href="../assets/product/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Products</a>
+                <a href="../assets/contact-us/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Contact Us</a>
+                <a href="../assets/about-us/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">About Us</a>
+                
+                <!-- Profile link now has the active-underline class -->
+                <a href="./" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 active-underline">Profile</a>
+                
+                <a href="../assets/cart/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 relative">
+                    <i class="bx bx-cart text-2xl"></i>
+                    <span id="cartItemCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-content pt-24 pb-20"> <!-- Adjusted padding for fixed header and footer -->
+        <div class="profile-grid">
+            <div class="profile-card" id="accountInfoCard">
+                <h2>Account Information</h2>
+                <div class="profile-info">
+                    <p><strong>Username:</strong> <span id="profileUsername">Loading...</span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+                </div>
+                <button id="signOutButton" class="auth-button primary-button">Sign Out</button>
+            </div>
+
+            <div class="profile-card" id="changePasswordCard">
+                <h2>Change Password</h2>
+                <form id="changePasswordForm" class="profile-form">
+                    <div class="input-group">
+                        <input type="password" id="currentPassword" placeholder=" " required>
+                        <label for="currentPassword">Current Password</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="newPassword" placeholder=" " required>
+                        <label for="newPassword">New Password</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="confirmNewPassword" placeholder=" " required>
+                        <label for="confirmNewPassword">Confirm New Password</label>
+                    </div>
+                    <button type="submit" class="auth-button primary-button">Update Password</button>
+                    <div id="passwordChangeMessage" class="message-box"></div>
+                </form>
+            </div>
+
+            <div class="profile-card" id="updateContactCard">
+                <h2>Contact Information</h2>
+                <div class="contact-info-display" style="width: 100%; margin-bottom: 20px; text-align: left;">
+                    <p><strong>Phone:</strong> <span id="displayPhoneNumber">N/A</span></p>
+                    <p><strong>Address:</strong> <span id="displayAddress">N/A</span></p>
+                </div>
+
+                <form id="updateContactInfoForm" class="profile-form">
+                    <div class="input-group">
+                        <div class="input-prefix">+91</div>
+                        <input type="number" id="phoneNumber" placeholder=" " pattern="[0-9]*">
+                        <label for="phoneNumber">Phone Number</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="address" placeholder=" ">
+                        <label for="address">Address</label>
+                    </div>
+                    <button type="submit" class="auth-button primary-button">Save Contact Info</button>
+                    <div id="contactInfoMessage" class="message-box"></div>
+                    <div id="contactPhoneError" class="message-box error hidden"></div>
+                    <div id="contactAddressError" class="message-box error hidden"></div>
+                </form>
+            </div>
+            
+            <div class="profile-card" id="orderHistoryCard">
+                <h2>Order History</h2>
+                <div id="ordersContainer" class="space-y-6">
+                    <!-- Order history will be loaded here by JavaScript -->
+                     
+                    <p id="noOrdersMessage" class="no-orders-message hidden">No orders found. Start shopping to see your history here!</p>
+                </div>
+            </div>
+
+            <div class="profile-card" id="dealerSectionCard">
+                <h2>Become a Dealer</h2>
+                <p id="dealerStatusMessage" class="dealer-message">
+                    Want to sell your products on NexShop.in? Apply here!
+                </p>
+                <div id="adminMessage" style="display: none;">
+                    <p class="dealer-message">Working on it!</p>
+                </div>
+                <button id="becomeDealerButton" class="auth-button primary-button">Apply to be a Dealer</button>
+                <button id="cancelApplicationButton" class="auth-button secondary-button" style="display: none; margin-top: 10px;">Cancel Application</button>
+                <button id="leaveDealerButton" class="auth-button secondary-button" style="display: none; margin-top: 10px;">Leave Dealer Program</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dealerApplicationModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-button" id="closeDealerModal">&times;</span>
+            <h2>Dealer Application</h2>
+            <p class="description">Fill out the form below to apply to become a NexShop.in dealer.</p>
+            <form id="dealerApplicationForm" class="profile-form">
+                <div class="input-group">
+                    <input type="text" id="businessName" placeholder=" " required>
+                    <label for="businessName">Business Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="productType" placeholder=" " required>
+                    <label for="productType">Type of Products</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="businessDescription" placeholder=" " rows="4" required></textarea>
+                    <label for="businessDescription">Business Description</label>
+                </div>
+                <button type="submit" class="auth-button primary-button">Submit Application</button>
+            </form>
+            <div id="dealerApplicationMessage" class="message-box hidden"></div>
+        </div>
+    </div>
+
+    <!-- NEW: Generic Message Modal for displaying success/error messages -->
+    <div id="messageModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-button" id="closeModalButton">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalText"></p>
+        </div>
+    </div>
+
+    <!-- NEW: Order Product Detail Modal -->
+    <div id="orderProductDetailModal" class="modal-overlay hidden">
+        <div class="modal-content large-modal">
+            <span class="close-button" id="closeOrderProductDetailModal">&times;</span>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4">
+                <!-- Image Gallery Section -->
+                <div class="flex flex-col items-center">
+                    <img id="orderDetailMainImage" src="https://placehold.co/400x400/cccccc/333333?text=Product+Image" alt="Product Main Image" class="w-full h-auto rounded-lg shadow-md object-contain mb-4">
+                    <div id="orderDetailThumbnailsContainer" class="flex flex-wrap justify-center gap-2 mt-4 max-w-full overflow-x-auto pb-2">
+                        <!-- Thumbnails will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Product Details Section -->
+                <div class="flex flex-col text-left space-y-4">
+                    <h3 id="orderDetailProductName" class="text-3xl font-extrabold text-gray-800 mb-2"></h3>
+                    <p class="text-lg text-blue-600 font-semibold"><strong>Order ID:</strong> <span id="orderDetailOrderId"></span></p>
+                    <p class="text-lg text-blue-600 font-semibold"><strong>Order Date:</strong> <span id="orderDetailOrderDate"></span></p>
+                    <p class="text-lg text-blue-600 font-semibold"><strong>Total Amount:</strong> <span id="orderDetailTotalAmount"></span></p>
+                    <p class="text-lg text-blue-600 font-semibold"><strong>Order Status:</strong> <span id="orderDetailOrderStatus"></span></p>
+                    <p class="text-lg text-blue-600 font-semibold"><strong>Price:</strong> <span id="orderDetailProductPrice"></span></p>
+                    <p class="text-lg text-blue-600 font-semibold"><strong>Quantity:</strong> <span id="orderDetailProductQuantity"></span></p>
+                    <p class="text-lg text-blue-600 font-semibold"><strong>GST:</strong> <span id="orderDetailProductGST"></span></p>
+                    <div class="border-t border-gray-200 pt-4 mt-4">
+                        <h4 class="text-xl font-semibold text-gray-700 mb-2">Description:</h4>
+                        <p id="orderDetailProductDescription" class="text-gray-600 leading-relaxed"></p>
+                    </div>
+                    <p class="text-gray-700"><strong>Category:</strong> <span id="orderDetailProductCategory"></span></p>
+                    <p class="text-gray-700"><strong>Sub Category:</strong> <span id="orderDetailProductSubCategory"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: All Purchased Products Modal -->
+    <div id="allPurchasedProductsModal" class="modal-overlay hidden">
+        <div class="modal-content large-modal">
+            <span class="close-button" id="closeAllPurchasedProductsModal">&times;</span>
+            <h3 class="text-2xl font-bold mb-4 text-gray-800 text-center">All Products in Order ID: <span id="allPurchasedProductsOrderId"></span></h3>
+            <div id="allPurchasedProductsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- All products for a specific order will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white py-8 px-6 mt-10 rounded-t-lg shadow-inner">
+        <div class="container mx-auto text-center text-gray-400">
+            <p>Powered By</p>
+            <p>&copy; 2025 Nebulonix Group</p>
+        </div>
+    </footer>
+
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.19.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.19.1/firebase-auth.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.19.1/firebase-firestore.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

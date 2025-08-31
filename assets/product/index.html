@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | NexShop.in</title>
+    <link rel="icon" type="image/png" href="../../items/img/favicon.png">
+    <!-- Link to this page's specific stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="../../" class="flex items-center space-x-2">
+                <img src="../../items/img/logo.png" alt="NexShop.in Logo" class="h-10 rounded-full">
+                <span class="text-2xl font-bold text-blue-600">NexShop.in</span>
+            </a>
+            
+            <div class="flex items-center space-x-6">
+                <a href="../../" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Home</a>
+                <!-- 'Products' link is active -->
+                <a href="./" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 active-underline">Products</a>
+                <a href="../../assets/contact-us/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">Contact Us</a>
+                <a href="../../assets/about-us/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300">About Us</a>
+                
+                <!-- Profile Link moved here, after About Us -->
+                <a href="../../profile/" id="profileLink" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 hidden">Profile</a>
+
+                <!-- Sign In button (always before Cart, as they are mutually exclusive with Profile) -->
+                <a href="../../sign-in/" id="signInButton" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-700 transition duration-300 ease-in-out hidden">Sign In</a>
+
+                <!-- Cart button moved to last position -->
+                <a href="../../assets/cart/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors duration-300 relative">
+                    <i class="bx bx-cart text-2xl"></i>
+                    <span id="cartItemCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-24 min-h-screen container mx-auto px-6"> 
+        <section class="mt-8 mb-0 relative"> 
+            
+            <!-- Category Selection Section -->
+            <div id="category-selection" class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-700 mb-6 text-center">Shop by Category</h2>
+                <div id="category-boxes-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
+                    <!-- Category boxes will be loaded here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Product Display Section (initially hidden, shown when category or subcategory is selected) -->
+            <div id="product-display-area" class="hidden relative">
+                <!-- This H2 will be updated by JS to show the selected category/subcategory -->
+                <h2 id="current-category-title" class="text-3xl font-bold text-gray-700 mb-6 text-center"></h2>
+                
+                <!-- Filter Button - positioned relative to product-display-area -->
+                <button id="filterBtn" class="filter-btn-products">
+                    <i class='bx bx-filter-alt'></i> Filter
+                </button>
+                <!-- Close Button - behavior will be dynamic -->
+                <button id="closeProductsBtn" class="close-products-btn">
+                    <i class='bx bx-x-circle'></i> Close View
+                </button>
+
+                <div id="products-loading" class="spinner"></div>
+                <p id="products-error" class="text-center text-red-500 hidden">Error loading products. Please try again later.</p>
+                
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"> 
+                    <!-- Product cards will be loaded here by JavaScript -->
+                </div>
+                
+                <p id="no-products-message" class="text-center text-gray-600 hidden mt-10">No products available in this category.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 px-6 mt-0 rounded-t-lg shadow-inner"> 
+        <div class="container mx-auto text-center text-gray-400">
+            <p>Powered By</p>
+            <p>&copy; 2025 Nebulonix Group</p>
+        </div>
+    </footer>
+
+    <!-- Add Product Floating Action Button (FAB) - hidden by default -->
+    <button id="addProductBtn" class="add-product-fab hidden">
+        <i class="bx bx-plus"></i>
+    </button>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-button" id="closeAddProductModal">&times;</span>
+            <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">Add New Product</h2>
+            <form id="addProductForm" class="flex flex-col md:flex-row gap-6">
+                <!-- Left side: Image Inputs for Main and Thumbnails -->
+                <div class="flex-1 flex flex-col items-center border-2 border-dashed border-gray-300 rounded-lg p-4">
+                    <div class="w-full h-48 flex items-center justify-center relative mb-4">
+                        <img id="mainImagePreview" src="" alt="Main Image Preview" class="max-h-full max-w-full object-contain rounded-md border border-gray-200 hidden">
+                        <label for="mainImageUrlInput" class="absolute cursor-pointer text-gray-500 hover:text-blue-600 transition-colors duration-200" id="mainImagePlaceholder">
+                            <i class="bx bx-image-add text-5xl mb-2"></i>
+                            <p class="text-sm text-center">Main Image URL</p>
+                        </label>
+                    </div>
+                    <input type="text" id="mainImageUrlInput" placeholder="Main Product Image URL" 
+                            class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    
+                    <div id="thumbnailInputsContainer" class="w-full mt-4 flex flex-col gap-2">
+                        <!-- Dynamic thumbnail URL inputs will be added here by JS -->
+                    </div>
+                    <button type="button" id="addThumbnailUrlBtn" class="mt-4 bg-gray-200 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-300 transition duration-300">
+                        Add Thumbnail URL
+                    </button>
+                </div>
+
+                <!-- Right side: Product Details -->
+                <div class="flex-1 flex flex-col gap-4">
+                    <div>
+                        <label for="productName" class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
+                        <input type="text" id="productName" placeholder="Enter product name"
+                                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="productDescription" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea id="productDescription" rows="4" placeholder="Enter product description"
+                                    class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y" required></textarea>
+                    </div>
+                    <div>
+                        <label for="productPrice" class="block text-sm font-medium text-gray-700 mb-1">Price (INR)</label>
+                        <input type="number" id="productPrice" placeholder="Enter price in INR" step="0.01" min="0" 
+                                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="productCategory" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select id="productCategory" 
+                                class="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <option value="" disabled selected>Select a Category</option>
+                            <!-- Options will be dynamically loaded by JS -->
+                        </select>
+                    </div>
+                    <!-- New: Subcategory dropdown for Clothes (initially hidden) -->
+                    <div id="addProductSubCategoryDiv" class="hidden">
+                        <label for="addProductSubCategory" class="block text-sm font-medium text-gray-700 mb-1">Subcategory (Clothes)</label>
+                        <select id="addProductSubCategory" 
+                                class="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select a Subcategory</option>
+                            <!-- Options will be dynamically loaded by JS -->
+                        </select>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300 ease-in-out">Add Product</button>
+                    <div id="addProductMessage" class="message-box mt-4"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-button" id="closeEditProductModal">&times;</span>
+            <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">Edit Product</h2>
+            <form id="editProductForm" class="flex flex-col md:flex-row gap-6">
+                <!-- Hidden input for product ID -->
+                <input type="hidden" id="editProductId">
+                <!-- Hidden input to store original category -->
+                <input type="hidden" id="editProductCategoryHidden"> 
+
+                <!-- Left side: Image Inputs for Main and Thumbnails -->
+                <div class="flex-1 flex flex-col items-center border-2 border-dashed border-gray-300 rounded-lg p-4">
+                    <div class="w-full h-48 flex items-center justify-center relative mb-4">
+                        <img id="editMainImagePreview" src="" alt="Main Image Preview" class="max-h-full max-w-full object-contain rounded-md border border-gray-200 hidden">
+                        <label for="editMainImageUrlInput" class="absolute cursor-pointer text-gray-500 hover:text-blue-600 transition-colors duration-200" id="editMainImagePlaceholder">
+                            <i class="bx bx-image-add text-5xl mb-2"></i>
+                            <p class="text-sm text-center">Main Image URL</p>
+                        </label>
+                    </div>
+                    <input type="text" id="editMainImageUrlInput" placeholder="Main Product Image URL" 
+                            class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    
+                    <div id="editThumbnailInputsContainer" class="w-full mt-4 flex flex-col gap-2">
+                        <!-- Dynamic thumbnail URL inputs will be added here by JS -->
+                    </div>
+                    <button type="button" id="addEditThumbnailUrlBtn" class="mt-4 bg-gray-200 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-300 transition duration-300">
+                        Add Thumbnail URL
+                    </button>
+                </div>
+
+                <!-- Right side: Product Details -->
+                <div class="flex-1 flex flex-col gap-4">
+                    <div>
+                        <label for="editProductName" class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
+                        <input type="text" id="editProductName" placeholder="Enter product name"
+                                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="editProductDescription" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea id="editProductDescription" rows="4" placeholder="Enter product description"
+                                    class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y" required></textarea>
+                    </div>
+                    <div>
+                        <label for="editProductPrice" class="block text-sm font-medium text-gray-700 mb-1">Price (INR)</label>
+                        <input type="number" id="editProductPrice" placeholder="Enter price in INR" step="0.01" min="0" 
+                                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="editProductCategory" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select id="editProductCategory" 
+                                class="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <option value="">Select a Category</option>
+                            <!-- Options will be dynamically loaded by JS -->
+                        </select>
+                    </div>
+                    <!-- New: Subcategory dropdown for Clothes (initially hidden) -->
+                    <div id="editProductSubCategoryDiv" class="hidden">
+                        <label for="editProductSubCategory" class="block text-sm font-medium text-gray-700 mb-1">Subcategory (Clothes)</label>
+                        <select id="editProductSubCategory" 
+                                class="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select a Subcategory</option>
+                            <!-- Options will be dynamically loaded by JS -->
+                        </select>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300 ease-in-out">Update Product</button>
+                    <div id="editProductMessage" class="message-box mt-4"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal (for Delete) -->
+    <div id="confirmModal" class="modal-overlay hidden">
+        <div class="modal-content small-modal">
+            <h3 class="text-xl font-semibold mb-4 text-center">Are you sure?</h3>
+            <p class="text-gray-700 mb-6 text-center">Do you really want to delete this product? This action cannot be undone.</p>
+            <div class="flex justify-center gap-4">
+                <button id="confirmDeleteBtn" class="bg-red-600 text-white font-bold py-2 px-4 rounded-md hover:bg-red-700 transition duration-300">Delete</button>
+                <button id="cancelDeleteBtn" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md hover:bg-gray-400 transition duration-300">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productDetailModal" class="modal-overlay hidden">
+        <div class="modal-content product-detail-modal-content">
+            <span class="close-button" id="closeProductDetailModal">&times;</span>
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Left: Main Image and Thumbnails -->
+                <div class="flex-1 flex flex-col items-center relative">
+                    <div id="detailMainImageWrapper" class="w-full md:w-full h-64 md:h-80 flex items-center justify-center relative mb-4 overflow-hidden rounded-lg border border-gray-200">
+                        <!-- Image will be set as background of this div for zoom -->
+                        <!-- Navigation Arrows -->
+                        <button id="prevImageBtn" class="image-nav-btn left-0"><i class='bx bx-chevron-left'></i></button>
+                        <button id="nextImageBtn" class="image-nav-btn right-0"><i class='bx bx-chevron-right'></i></button>
+                    </div>
+                    <div id="detailThumbnailsContainer" class="grid grid-flow-col gap-2 overflow-x-auto whitespace-nowrap max-h-24">
+                        <!-- Thumbnails will be loaded here dynamically -->
+                    </div>
+                </div>
+                <!-- Right: Product Details -->
+                <div class="flex-1 flex flex-col gap-4">
+                    <h2 id="detailProductName" class="text-3xl font-bold text-blue-600"></h2>
+                    <p id="detailProductPrice" class="text-2xl font-semibold text-gray-800"></p>
+                    <p id="detailProductDescription" class="text-gray-700 leading-relaxed"></p>
+                    <p class="text-sm text-gray-500 hidden" id="detailProductSubCategoryRow"><strong class="text-gray-700" id="detailSubcategoryLabel">Subcategory:</strong> <span id="detailProductSubCategory"></span></p>
+                    <button class="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 ease-in-out mt-auto">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal (NEW) -->
+    <div id="filterModal" class="modal-overlay hidden">
+        <div class="modal-content small-modal">
+            <span class="close-button" id="closeFilterModal">&times;</span>
+            <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">Filter Products</h2>
+            <form id="filterForm" class="flex flex-col gap-4">
+                <!-- Price Budget Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Price Budget</label>
+                    <div class="flex flex-col gap-2">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="priceRange" value="all" class="form-radio text-blue-600" checked>
+                            <span class="ml-2 text-gray-700">All Prices</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="priceRange" value="0-10000" class="form-radio text-blue-600">
+                            <span class="ml-2 text-gray-700">Under ₹10,000</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="priceRange" value="10000-50000" class="form-radio text-blue-600">
+                            <span class="ml-2 text-gray-700">₹10,000 - ₹50,000</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="priceRange" value="50000-above" class="form-radio text-blue-600">
+                            <span class="ml-2 text-gray-700">₹50,000 and Above</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Company Filter (placeholder updated) -->
+                <div>
+                    <label for="filterCompany" class="block text-sm font-medium text-gray-700 mb-2">Company</label>
+                    <input type="text" id="filterCompany" placeholder="Product of the Company"
+                            class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                    <label for="filterCategory" class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <select id="filterCategory" class="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <!-- Options will be dynamically loaded here in the specified order -->
+                    </select>
+                </div>
+
+                <!-- New: Subcategory filter for Clothes (initially hidden) -->
+                <div id="filterSubCategoryDiv" class="hidden">
+                    <label for="filterSubCategory" class="block text-sm font-medium text-gray-700 mb-2">Subcategory (Clothes)</label>
+                    <select id="filterSubCategory" class="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Subcategories</option>
+                        <!-- Options will be dynamically loaded here -->
+                    </select>
+                </div>
+
+                <div class="flex justify-between mt-6">
+                    <button type="submit" class="bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300 ease-in-out">Apply Filters</button>
+                    <button type="button" id="resetFiltersBtn" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md hover:bg-gray-400 transition duration-300">Reset Filters</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
